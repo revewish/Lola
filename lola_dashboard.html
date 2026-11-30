@@ -24,7 +24,8 @@ input,button{font:inherit;padding:10px;border-radius:4px;border:1.5px solid var(
 <div class="c" id="vd"></div>
 <div class="g" id="kpi" style="margin-top:10px"></div>
 <div class="c ins"><h2>ملاحظات تلقائية</h2><ul id="ins"></ul></div>
-<div class="g2"><div class="c"><h2>الوزن</h2><div id="wch"></div><div class="mut" id="wtx"></div></div><div class="c"><h2>الالتزام آخر 28 يوم</h2><div class="hm" id="hm"></div><div class="mut" style="margin-top:8px">أخضر: التزام كامل · دهبي: فيه تبديل أو تخطي · أحمر: التزام ضعيف · رمادي: مفيش تسجيل</div></div></div>
+<div class="g2"><div class="c"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">الوزن</h2><button class="o" id="wadd">+ إضافة وزن</button></div>
+<div id="wform" hidden style="display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:6px;margin:10px 0"><input type="date" id="wf_d"><input type="number" id="wf_v" step="0.1" placeholder="كجم"><button id="wf_b">حفظ</button><button class="o" id="wf_c">إلغاء</button></div><div id="wch"></div><div class="mut" id="wtx"></div></div><div class="c"><h2>الالتزام آخر 28 يوم</h2><div class="hm" id="hm"></div><div class="mut" style="margin-top:8px">أخضر: التزام كامل · دهبي: فيه تبديل أو تخطي · أحمر: التزام ضعيف · رمادي: مفيش تسجيل</div></div></div>
 <div class="g2" style="margin-top:12px"><div class="c"><h2>المياه (كوبايات، آخر 14 يوم)</h2><div id="wa"></div></div><div class="c"><h2>السعرات الفعلية التقديرية مقابل الخطة</h2><div id="ca"></div><div class="mut">الفعلية = المأكول زي الخطة + تقدير البدائل اللي سجلتها.</div></div></div>
 <div class="c"><h2>التمرين والخطوات</h2><div id="tr"></div></div>
 <div class="g2" style="margin-top:12px"><div class="c"><h2>الوجبات: أكتر حاجة بتتغير أو تتخطى</h2><div id="mt"></div></div><div class="c"><h2>آخر بدائل أكلتها</h2><div id="sw"></div></div></div>
@@ -137,6 +138,7 @@ function drawLog(){var v=$("v2");v.textContent="";
   [["تصفير الأكل","يتصفر اختيارها وتسجيلها",{picks:{},status:{},swap:{},times:{}}],["تصفير المياه","",{water:0,wlog:[]}],["تصفير التمرين","",{train:{done:[],min:0,at:{}}}],["تصفير الخطوات","",{steps:0,stepsAt:0}]].forEach(function(x){var b=E("button",x[0],"o");b.onclick=function(){sure(x[0]+" ليوم "+d.date+"؟",function(){upd(d.date,x[2])})};bt.appendChild(b)});
   var dl=E("button","حذف اليوم كله","o");dl.onclick=function(){sure("حذف يوم "+d.date+" نهائيًا؟",function(){if(!noDB())DB.collection("days").doc(d.date).delete()})};bt.appendChild(dl);det.appendChild(bt);v.appendChild(det)});
  var wc=E("div",null,"c");wc.appendChild(E("h2","قراءات الوزن"));
+
  WT.slice().reverse().forEach(function(x){var r=E("div",x.t+" — "+x.v+" كجم","mut"),e=E("button","تعديل","o"),dl=E("button","حذف","o");
   e.onclick=function(){var n=parseFloat(prompt("الوزن الجديد",x.v));if(n>=30&&n<=200&&!noDB())sure("تعديل وزن "+x.t+" من "+x.v+" إلى "+n+" كجم؟",function(){DB.collection("weights").doc(x.t).update({v:Math.round(n*10)/10})})};
   dl.onclick=function(){sure("حذف قراءة "+x.t+"؟",function(){if(!noDB())DB.collection("weights").doc(x.t).delete()})};r.appendChild(e);r.appendChild(dl);wc.appendChild(r)});
@@ -195,4 +197,16 @@ function drawMeals(){var v=$("v4");if(!ML)setMeals(null);v.textContent="";
  df.onclick=function(){sure("ترجّع القايمة الأصلية؟ تعديلاتك على القايمة هتتمسح.",function(){putMeals(mclone(DEFM),"اترجعت القايمة الأصلية")})};
  [sv,rs,df].forEach(function(b){b.style.margin="4px 4px 4px 0";bx.appendChild(b)});bx.appendChild(dy);v.appendChild(bx)}
 function gotoDay(k){OPEN[k]=true;tab(2);var e=$("day-"+k);if(e)e.scrollIntoView({behavior:"smooth",block:"start"});else alert("مفيش تفاصيل ليوم "+k)}
+
+function wToday(){var d=new Date(Date.now()+KSA),z=function(a){return("0"+a).slice(-2)};return d.getUTCFullYear()+"-"+z(d.getUTCMonth()+1)+"-"+z(d.getUTCDate())}
+function addW(t,raw){if(noDB())return;var v=Math.round(parseFloat(raw)*10)/10;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(t||"")||isNaN(new Date(t+"T00:00:00Z"))||t<"2000-01-01")return alert("اختار تاريخ صحيح");
+ if(!(v>=20&&v<=300))return alert("اكتب الوزن صح (من 20 لـ 300 كجم)");
+ var ex=null;WT.forEach(function(x){if(x.t===t)ex=x});
+ var m=ex?"فيه قراءة يوم "+t+" ("+ex.v+" كجم). تستبدلها بـ "+v+" كجم؟":"تضيف وزن "+v+" كجم ليوم "+t+"؟";
+ if(t>wToday())m+="\nتنبيه: التاريخ ده في المستقبل، وهيظهر كأنه آخر وزن.";
+ sure(m,function(){DB.collection("weights").doc(t).set({t:t,v:v,updatedAt:FV().serverTimestamp()}).then(function(){$("wf_v").value="";$("wform").hidden=true}).catch(function(){alert("فشل الحفظ")})})}
+$("wadd").onclick=function(){var f=$("wform");f.hidden=!f.hidden;if(!f.hidden){$("wf_d").value=wToday();$("wf_v").focus()}};
+$("wf_b").onclick=function(){addW($("wf_d").value,$("wf_v").value)};
+$("wf_c").onclick=function(){$("wform").hidden=true};
 </script></div></body></html>
