@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#7b2d4e">
+<meta name="theme-color" content="#b3202a">
 <title>خطة لولا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf6f0;--card:#fffdfa;--ink:#33222a;--mute:#86747a;--main:#7b2d4e;--gold:#b8893b;--soft:#f5e6ea;--ok:#2f7d5b;--bad:#b3392f;--line:#ecdcd2}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1316;--card:#271b1f;--ink:#f6ebe8;--mute:#b9a5a9;--main:#e8a0bd;--gold:#e0b565;--soft:#3a2530;--ok:#6fcba0;--bad:#f08a80;--line:#42303a}}
+:root{--bg:#fbf7f0;--card:#fffdfa;--ink:#33222a;--mute:#86747a;--main:#b3202a;--gold:#c9962b;--soft:#fbe9e4;--ok:#1f7a4a;--bad:#b3392f;--line:#ecd9cf}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b15;--card:#16271e;--ink:#f6ebe8;--mute:#a9bdb0;--main:#ff8f8f;--gold:#e0b565;--soft:#24382d;--ok:#6fcba0;--bad:#f08a80;--line:#2f4a3a}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);overflow-x:hidden}
 body{margin:0;color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.7;padding-bottom:92px;overflow-x:hidden;min-height:100vh;
- background:radial-gradient(60% 40% at 15% 0%,var(--soft),transparent 70%),radial-gradient(50% 35% at 100% 100%,rgba(184,137,59,.16),transparent 70%),var(--bg);background-attachment:fixed}
+ background:radial-gradient(60% 40% at 15% 0%,var(--soft),transparent 70%),radial-gradient(50% 35% at 100% 100%,rgba(31,122,74,.2),transparent 70%),var(--bg);background-attachment:fixed}
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#9a3a63,#4a1630 70%);color:#fff;transition:opacity .8s,transform .8s,visibility .8s;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#c0262d,#0e3b25 70%);color:#fff;transition:opacity .8s,transform .8s,visibility .8s;cursor:pointer}
 #splash.hide{opacity:0;transform:scale(1.15);visibility:hidden}
 #splash h1{font-family:Amiri,serif;font-size:6rem;margin:0;line-height:1.1;background:linear-gradient(110deg,#e9c987 20%,#fff6dd 40%,#e9c987 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2.2s linear infinite,zoomin 1.4s cubic-bezier(.2,.9,.2,1) both}
 #splash p{margin:6px 0 0;letter-spacing:1px;opacity:0;animation:fadeup 1s .9s forwards;color:#f3dcc0}
@@ -34,7 +34,7 @@ header h1{font-family:Amiri,serif;font-size:3.6rem;line-height:1.15;margin:0;bac
 header p{margin:0;color:var(--mute);animation:fadeup .8s 2.7s both}
 .wrap{max-width:560px;margin:auto;padding:0 16px}
 section{display:none}section.on{display:block;animation:fadeup .5s both}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 14px 34px -20px rgba(123,45,78,.45);overflow:hidden}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 14px 34px -20px rgba(179,32,42,.4);overflow:hidden}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
 h2{margin:0 0 2px;font-size:1.2rem;color:var(--main)}
 .hint{margin:0 0 12px;color:var(--mute);font-size:.92rem}
@@ -53,7 +53,7 @@ h2{margin:0 0 2px;font-size:1.2rem;color:var(--main)}
 .msg{font-weight:700;font-size:1.02rem}
 .chips{display:flex;gap:6px;margin-top:14px}
 .chip{flex:1;padding:7px 2px;border-radius:13px;font-size:.85rem;background:var(--soft);color:var(--mute);border:0;font-family:inherit;cursor:pointer;transition:background .35s,color .35s,transform .35s}
-.chip.on{background:linear-gradient(135deg,var(--main),#a8456d);color:#fff;font-weight:700;transform:translateY(-2px);box-shadow:0 8px 16px -8px var(--main)}
+.chip.on{background:linear-gradient(135deg,var(--main),#1f7a4a);color:#fff;font-weight:700;transform:translateY(-2px);box-shadow:0 8px 16px -8px var(--main)}
 .chip.done{color:var(--ok);font-weight:700}
 .chip.done::before{content:"✓ "}
 /* stage */
@@ -83,7 +83,7 @@ h2{margin:0 0 2px;font-size:1.2rem;color:var(--main)}
 .row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
 .row:last-child{border:0}.row>b{color:var(--gold);white-space:nowrap}
 .row.rs{opacity:0;animation:fadeup .5s forwards}
-button.go{padding:11px 22px;border:0;background:linear-gradient(135deg,var(--main),#a8456d);color:#fff;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
+button.go{padding:11px 22px;border:0;background:linear-gradient(135deg,var(--main),#1f7a4a);color:#fff;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s}
 button.go:active{transform:scale(.95)}
 .ghost{width:100%;margin-top:12px;padding:11px;border:1.5px solid var(--line);background:none;color:var(--main);font-weight:600;border-radius:14px;font:inherit;cursor:pointer}
 ul{margin:6px 0;padding-right:20px}li{margin:4px 0}
@@ -113,7 +113,7 @@ input[type=number]{font:inherit;padding:10px;border-radius:12px;border:1.5px sol
 /* nav */
 nav{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:9}
 .navin{position:relative;display:flex;max-width:420px;margin:auto;background:var(--soft);border-radius:18px;padding:4px}
-.pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:14px;background:linear-gradient(135deg,var(--main),#a8456d);box-shadow:0 8px 16px -8px var(--main);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s}
+.pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:14px;background:linear-gradient(135deg,var(--main),#1f7a4a);box-shadow:0 8px 16px -8px var(--main);transition:transform .45s cubic-bezier(.3,1.3,.5,1),width .45s}
 nav button{position:relative;flex:1;padding:8px 4px;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;cursor:pointer;transition:color .3s}
 nav button.on{color:#fff}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -141,13 +141,13 @@ a.yt::after{content:"\25B6";display:inline-block;margin-right:6px;font-size:.62r
 .gx[open]{border-color:var(--main);background:var(--soft)}.gx[open] .ch{transform:rotate(-45deg);border-color:var(--main)}
 .gb{padding:0 14px 14px}.gm{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.gm span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 10px;font-size:.85rem}.gm b{color:var(--main)}
 .gb ol{margin:0 0 10px;padding-inline-start:22px}.gb li{margin:4px 0}.gb .note{margin:0 0 10px;background:var(--card)}
-.pgb{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.pgb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--main),#a8456d);transition:width .4s}
+.pgb{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.pgb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--main),#1f7a4a);transition:width .4s}
 .gl{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:8px 2px 0;color:var(--main)}.gl small{color:var(--mute);font-weight:600}
 .gx.dn{border-color:var(--main)}.gx.dn summary>span::before{content:"\2713  ";color:var(--main)}
 .gdone{width:100%;margin-top:10px}.gx.dn .gdone{background:var(--card);color:var(--main);border:1.5px solid var(--main)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:16px;padding:5px;margin:0 0 12px}
 .seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:10px;border-radius:12px;cursor:pointer;transition:background .25s,color .25s}
-.seg button.on{background:linear-gradient(135deg,var(--main),#a8456d);color:#fff;box-shadow:0 8px 18px -10px var(--main)}
+.seg button.on{background:linear-gradient(135deg,var(--main),#1f7a4a);color:#fff;box-shadow:0 8px 18px -10px var(--main)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#splash{display:none}.row.rs{opacity:1}header small,header h1,header p{opacity:1}}
 .glasses{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
@@ -170,21 +170,38 @@ a.yt::after{content:"\25B6";display:inline-block;margin-right:6px;font-size:.62r
 @keyframes dmb{50%{opacity:.35}}
 @media (prefers-color-scheme:dark){#dmsg:not([hidden]){background:linear-gradient(135deg,#4a1a1d,#33171a);color:#ffd5d2}}
 @media (prefers-reduced-motion:reduce){#dmsg:not([hidden]){animation:none;box-shadow:0 0 0 3px #e0383e66}#dmsg:not([hidden])::before{animation:none}}
+
+/* ===== Christmas theme ===== */
+.petals{z-index:5!important}
+.petal{width:8px!important;height:8px!important}
+.petal{border-radius:50%!important;background:#fff!important;border:1px solid #c9d8e4;opacity:.8!important;box-shadow:0 0 8px #fff;animation-name:snow!important}
+@keyframes snow{0%{transform:translate(0,0)}50%{transform:translate(34px,55vh)}100%{transform:translate(-22px,112vh)}}
+#xl{position:fixed;top:0;left:0;right:0;height:34px;z-index:60;pointer-events:none}
+#xl::before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:34px;border-bottom:2px solid #1f4d33;border-radius:0 0 50% 50%/0 0 100% 100%}
+#xl i{position:absolute;width:10px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px var(--c),0 0 26px var(--c);animation:tw 1.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;filter:brightness(.7)}}
+header{padding-top:46px}header small{color:var(--main)}
+header h1{background:linear-gradient(110deg,#b3202a 30%,#e8c27a 50%,#1f7a4a 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text}
+@media (prefers-color-scheme:dark){header h1{background:linear-gradient(110deg,#ff8f8f 30%,#fff3cf 50%,#6fcba0 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text}}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(135deg,#c0262d 0 9px,#fff 9px 18px);opacity:.9}
+.card::after{content:"\2744";position:absolute;top:10px;left:14px;font-size:1.1rem;color:var(--main);opacity:.2;pointer-events:none}
+#splash h1::after{content:" \1F384";-webkit-text-fill-color:initial}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(60% 40% at 15% 0%,#1d3a2a,transparent 70%),radial-gradient(50% 35% at 100% 100%,rgba(179,32,42,.22),transparent 70%),var(--bg)}}
 </style>
 </head>
 <body>
 <div id="sync"></div>
 <div id="login" hidden><div class="lbox"><h1>لولا</h1><p class="hint">اكتبي الرقم السري (مرة واحدة بس)</p><input type="password" id="pw" inputmode="numeric" maxlength="4" placeholder="الرقم السري" dir="ltr" style="text-align:center;letter-spacing:8px;font-size:1.4rem"><button class="go" id="lgo">دخول</button><div class="werr" id="lerr" hidden></div></div></div>
 <div id="setup" hidden><div class="lbox"><h1>قبل ما تبدأي</h1><p class="hint">اختاري يومين على الأقل للتمرين في الأسبوع. التغيير بعد كده بيتم من لوحة المتابعة.</p><div class="opts" id="sdays"></div><button class="go" id="ssave" disabled>حفظ</button></div></div>
-<div id="splash"><h1>لولا</h1><div class="ln"></div><p>خطتك الخاصة</p></div>
-<header><small>أهلًا بيكي</small><h1>لولا</h1><p>خطوة خطوة لحد 65 كيلو</p></header>
+<div id="splash"><h1>لولا</h1><div class="ln"></div><p>كريسماس سعيد 🎄</p></div>
+<header><small>🎄 كريسماس سعيد يا لولا 🎁</small><h1>لولا</h1><p>خطوة خطوة لحد 65 كيلو</p></header>
 <div class="wrap">
 
 <section id="food" class="on">
 <div class="cheer" id="dmsg" hidden></div>
 <div class="card">
  <div class="top">
-  <div class="ring" id="ringbox"><svg width="112" height="112" viewBox="0 0 104 104"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2d4e"/><stop offset="1" stop-color="#d4a85a"/></linearGradient><linearGradient id="gb"><stop offset="0" stop-color="#b3392f"/><stop offset="1" stop-color="#e0735f"/></linearGradient></defs><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" id="fg" cx="52" cy="52" r="44"/></svg><b><em id="tot" style="font-style:normal">0</em><span>سعر</span></b></div>
+  <div class="ring" id="ringbox"><svg width="112" height="112" viewBox="0 0 104 104"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3202a"/><stop offset="1" stop-color="#1f9a5a"/></linearGradient><linearGradient id="gb"><stop offset="0" stop-color="#b3392f"/><stop offset="1" stop-color="#e0735f"/></linearGradient></defs><circle class="bg" cx="52" cy="52" r="44"/><circle class="fg" id="fg" cx="52" cy="52" r="44"/></svg><b><em id="tot" style="font-style:normal">0</em><span>سعر</span></b></div>
   <div><div class="msg" id="msg"></div><div class="hint" style="margin:0" id="tg">هدف اليوم 1400 لـ 1500</div></div>
  </div>
  <div class="chips" id="chips"></div>
@@ -406,9 +423,10 @@ $("save").onclick=function(){
  else{var t=isoToday(),last=W[W.length-1];
   if(last&&last.t===t){if(last.v!==v&&!confirm("سجلتي النهاردة "+last.v+" كجم. تستبدليها بـ "+v+" كجم؟"))return;last.v=v;syncW(last)}else{var nw={t:t,v:v};W.push(nw);syncW(nw)}}
  delI=-1;saveW();$("w").value="";showW(true)};
+var xl=document.createElement("div");xl.id="xl";for(var i=0;i<18;i++){var b=document.createElement("i");b.style.cssText="--c:"+["#e0383e","#f2c14e","#2fb36a","#4aa3ff"][i%4]+";animation-delay:-"+(i%4)*.4+"s;left:"+(i*5.5+1.5)+"%;top:"+(i%2?8:2)+"px";xl.appendChild(b)}document.body.appendChild(xl);
 // petals
 var pc=document.createElement("div");pc.className="petals";document.body.appendChild(pc);
-if(!reduce)for(var i=0;i<12;i++){var p=document.createElement("i");p.className="petal";var s=10+Math.random()*14;
+if(!reduce)for(var i=0;i<34;i++){var p=document.createElement("i");p.className="petal";var s=10+Math.random()*14;
  p.style.cssText="left:"+Math.random()*100+"vw;width:"+s+"px;height:"+s+"px;animation-duration:"+(14+Math.random()*14)+"s;animation-delay:-"+Math.random()*20+"s";pc.appendChild(p)}
 // splash
 var sp=$("splash");function hideSp(){sp.classList.add("hide");setTimeout(function(){sp.remove()},900)}
