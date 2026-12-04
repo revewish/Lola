@@ -462,9 +462,9 @@ function adhBlock(){var w=document.createElement("div");
    b.onclick=function(){DAY.status[k]=o[0];if(o[0]!=="changed")delete DAY.swap[k];DAY.times["s"+k]=Date.now();saveDay();var nw=adhBlock();w.replaceWith(nw)};bs.appendChild(b)});
   r.appendChild(bs);
   if(st==="changed"){var f=document.createElement("div");f.className="sw";
-   f.innerHTML='<input type="text" placeholder="كلتي إيه بدالها؟" maxlength="120"><input type="number" placeholder="سعر" min="0" max="3000"><button class="go">حفظ</button>';
-   f.children[0].value=sw.text||"";f.children[1].value=sw.cal||"";
-   f.children[2].onclick=function(){DAY.swap[k]={text:f.children[0].value.slice(0,120),cal:Math.round(+f.children[1].value)||0};DAY.times["x"+k]=Date.now();saveDay();this.textContent="تم"};r.appendChild(f)}
+   f.innerHTML='<input type="text" placeholder="كلتي إيه بدالها؟" maxlength="120"><button class="go">حفظ</button>';
+   f.children[0].value=sw.text||"";
+   f.children[1].onclick=function(){var oc=(DAY.swap[k]||{}).cal,o={text:f.children[0].value.slice(0,120)};if(oc>0)o.cal=oc;DAY.swap[k]=o;DAY.times["x"+k]=Date.now();saveDay();this.textContent="تم"};r.appendChild(f)}
   w.appendChild(r)});
  var vals=K.map(function(k){return DAY.status[k]||""}),m=document.createElement("div");m.className="note";m.style.marginTop="12px";
  if(vals.every(function(v){return v==="ate"}))m.textContent="التزمتي بكل وجباتك النهارده، تعبك شغال.";

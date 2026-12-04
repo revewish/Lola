@@ -131,6 +131,8 @@ function drawLog(){var v=$("v2");v.textContent="";
   ["b","l","s","d","r"].forEach(function(k){var p=(d.picks||{})[k];if(!p)return;var s=(d.status||{})[k],sw=(d.swap||{})[k],r=E("div",null,"mut");
    r.textContent=NM[k]+": "+p.n+" ("+p.c+") · اختارتها "+TM(T["p"+k])+" · "+(s?SL[s]+" "+TM(T["s"+k]):"لسه مسجلتش")+(sw&&sw.text?" · بدلها: "+sw.text+(sw.cal?" ("+sw.cal+" سعر)":""):"");
    if(s){var b=E("button","مسح التسجيل","o");b.onclick=function(){sure("مسح تسجيل "+NM[k]+" ليوم "+d.date+"؟",function(){var o={};o["status."+k]=FV().delete();o["swap."+k]=FV().delete();o["times.s"+k]=FV().delete();o["times.x"+k]=FV().delete();upd(d.date,o)})};r.appendChild(b)}
+   if(s==="changed"){var ci=E("input");ci.type="number";ci.min=0;ci.max=3000;ci.placeholder="سعرات تقديرية";ci.style.cssText="width:130px;margin:0 8px;padding:2px 8px";ci.value=sw&&sw.cal?sw.cal:"";var cb2=E("button","حفظ السعرات","o");
+    cb2.onclick=function(){var o={},n=Math.round(+ci.value);if(ci.value===""){o["swap."+k+".cal"]=FV().delete()}else if(n>=0&&n<=3000){o["swap."+k+".cal"]=n}else return alert("اكتب رقم من 0 لـ 3000");upd(d.date,o)};r.appendChild(ci);r.appendChild(cb2)}
    det.appendChild(r)});
   det.appendChild(E("div","مياه: "+(d.water||0)+" كوباية"+((d.wlog||[]).length?" — "+d.wlog.map(TM).join("، "):""),"mut"));
   det.appendChild(E("div","تمرين: "+(tr.done.length?tr.done.map(function(e){return(EXL[e]||e)+" "+TM((tr.at||{})[e])}).join("، ")+" ("+(tr.min||0)+" دقيقة)":"مفيش")+" · خطوات: "+(d.steps||0)+" "+TM(d.stepsAt),"mut"));
@@ -181,8 +183,31 @@ function setMeals(d){MS=mvalid(d)?mclone(d):mclone(DEFM);if(!ML||!MD){ML=mclone(
 function mmark(){MD=true;var e=$("mdirty");if(e)e.textContent="فيه تعديلات لسه ما اتحفظتش"}
 function mbuild(src){var out={},bad=null;MK.forEach(function(mk){var k=mk[0],seen={};out[k]=[];(src[k]||[]).forEach(function(o){var n=String(o.n==null?"":o.n).trim().replace(/\s+/g," ");if(!n&&(o.c===""||o.c==null))return;var c=Math.round(+o.c);if(!n||o.c===""||o.c==null||!isFinite(c)||c<0||c>3000){bad=bad||mk[1]+": اكتب الاسم والسعرات (من 0 لـ 3000)";return}if(seen[n]){bad=bad||mk[1]+": الاسم متكرر ("+n+")";return}seen[n]=1;var it={n:n.slice(0,150),c:c};if(k==="b")it.p=!!o.p;out[k].push(it)});if(!out[k].length)bad=bad||mk[1]+": لازم يفضل اختيار واحد على الأقل"});return{out:out,bad:bad}}
 function putMeals(o,msg){if(noDB())return;o.updatedAt=FV().serverTimestamp();DB.collection("settings").doc("meals").set(o).then(function(){MD=false;alert(msg)}).catch(function(){alert("فشل الحفظ")})}
+var MALIAS={b:["b","breakfast","الفطار","فطار"],l:["l","lunch","الغدا","غدا"],s:["s","snack","snacks","السناك","سناك"],d:["d","dinner","العشا","عشا"],r:["r","nursing","breastfeeding","الرضاعة","رضاعة"]};
+function exportMeals(){var o={};MK.forEach(function(mk){var k=mk[0];o[k]=(ML[k]||[]).map(function(x){var r={n:x.n,c:x.c};if(k==="b"&&x.p)r.p=true;return r})});
+ var a=E("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}));a.download="gogo-meals-"+new Date().toISOString().slice(0,10)+".json";a.click()}
+function importMeals(file,mode){var fr=new FileReader();fr.onerror=function(){alert("مقدرتش أقرا الملف")};
+ fr.onload=function(){var j;try{j=JSON.parse(fr.result)}catch(e){return alert("الملف مش JSON صحيح")}
+  if(j&&j.meals&&typeof j.meals==="object")j=j.meals;if(!j||typeof j!=="object")return alert("شكل الملف غلط");
+  var added=0,skip=0,nocal=0,found=0,NL={};
+  MK.forEach(function(mk){var k=mk[0],src=null;MALIAS[k].forEach(function(a){if(!src&&Array.isArray(j[a]))src=j[a]});if(!src)return;found++;NL[k]=[];
+   src.forEach(function(o){var n,c="",p=false;if(typeof o==="string")n=o;else if(o&&typeof o==="object"){n=o.n!=null?o.n:o.name;c=o.c!=null?o.c:(o.cal!=null?o.cal:(o.calories!=null?o.calories:""));p=!!o.p}
+    n=n==null?"":String(n).trim().replace(/\s+/g," ").slice(0,150);if(!n){skip++;return}
+    c=(c===""||c==null||!isFinite(+c))?"":Math.round(+c);if(c==="")nocal++;
+    var it={n:n,c:c};if(k==="b")it.p=p;NL[k].push(it)})});
+  if(!found)return alert("مالقيتش فطار/غدا/سناك/عشا في الملف. المفاتيح المقبولة: b,l,s,d أو breakfast,lunch,snack,dinner أو بالعربي");
+  var msg=(mode==="r"?"هتستبدل":"هتضيف")+" الوجبات من الملف على القايمة اللي قدامك (مش هتتحفظ إلا لما تدوس حفظ القايمة). تكمل؟";
+  if(!confirm(msg))return;
+  Object.keys(NL).forEach(function(k){if(mode==="r"){if(NL[k].length){ML[k]=NL[k];added+=NL[k].length}}else{var have={};ML[k].forEach(function(x){have[String(x.n).trim()]=1});NL[k].forEach(function(x){if(have[x.n]){skip++;return}have[x.n]=1;ML[k].push(x);added++})}});
+  mmark();drawMeals();alert("تم: "+added+" وجبة"+(skip?"، اتخطيت "+skip+" (فاضية أو مكررة)":"")+(nocal?"، "+nocal+" من غير سعرات (املاها قبل الحفظ)":"")+". راجع القايمة وبعدين دوس حفظ القايمة.")};
+ fr.readAsText(file)}
 function drawMeals(){var v=$("v4");if(!ML)setMeals(null);v.textContent="";
  var t=E("div",null,"c");t.appendChild(E("h2","قايمة الوجبات (بتظهر عند لولا لحظيًا)"));t.appendChild(E("div","اكتب الوجبة بكمياتها والسعرات، واضغط حفظ. وجبة لولا النهاردة بتفضل زي ما هي حتى لو اتمسحت أو اتغيّرت هنا.","mut"));v.appendChild(t);
+  var tb=E("div"),ex=E("button","تصدير كل الوجبات JSON","o"),im=E("button","استيراد JSON (استبدال)","o"),ia=E("button","استيراد JSON (إضافة)","o"),fi=E("input"),imode="r";
+  fi.type="file";fi.accept=".json,application/json";fi.hidden=true;tb.style.cssText="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px";
+  ex.onclick=exportMeals;im.onclick=function(){imode="r";fi.value="";fi.click()};ia.onclick=function(){imode="a";fi.value="";fi.click()};
+  fi.onchange=function(){if(fi.files[0])importMeals(fi.files[0],imode)};
+  [ex,im,ia,fi].forEach(function(x){tb.appendChild(x)});t.appendChild(tb);t.appendChild(E("div","الاستيراد بيحط الوجبات في القايمة اللي قدامك بس، وانت اللي بتدوس حفظ القايمة بعد ما تراجع. الشكل: {\"b\":[{\"n\":\"الوجبة\",\"c\":400,\"p\":true}],\"l\":[],\"s\":[],\"d\":[],\"r\":[]} (p للفطار بس: فيه بروتين، و r هي الرضاعة).","mut"));
  MK.forEach(function(mk){var k=mk[0],c=E("div",null,"c");c.appendChild(E("h2",mk[1]+" ("+ML[k].length+")"));
   ML[k].forEach(function(o,i){var r=E("div");r.style.cssText="display:grid;grid-template-columns:1fr 78px auto;gap:6px;margin:6px 0;align-items:center";
    var n=E("input");n.type="text";n.maxLength=150;n.placeholder="الوجبة بالكميات";n.value=o.n;n.oninput=function(){o.n=n.value;mmark()};
