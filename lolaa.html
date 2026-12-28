@@ -369,8 +369,19 @@ function countTo(el,to,dec){
  (function f(n){var p=Math.min((n-t0)/800,1),e=1-Math.pow(1-p,3),v=from+(to-from)*e;
   el.textContent=dec?v.toFixed(dec):Math.round(v);if(p<1)requestAnimationFrame(f)})(t0);
 }
+function eaten(){var t=0,S=(DAY&&DAY.status)||{};K.forEach(function(k){if(pick[k]===null||S[k]==="skipped")return;var c=DATA[k][pick[k]][1],w=(DAY&&DAY.swap&&DAY.swap[k])||{};if(S[k]==="changed"&&w.cal>0)c=w.cal;t+=c});return t}
+var AIM=null,APPCHECK_KEY="PASTE_SITE_KEY"; // مفتاح reCAPTCHA Enterprise
+async function aiCal(text){
+ if(!AIM){var v="https://www.gstatic.com/firebasejs/13.5.1/",A=await import(v+"firebase-app.js"),G=await import(v+"firebase-ai.js");
+  var app=A.getApps().find(function(x){return x.name==="ai"});
+  if(!app){app=A.initializeApp(firebaseConfig,"ai");
+   if(APPCHECK_KEY.indexOf("PASTE")<0){var C=await import(v+"firebase-app-check.js");C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(APPCHECK_KEY),isTokenAutoRefreshEnabled:true})}}
+  var ai=G.getAI(app,{backend:new G.GoogleAIBackend()});
+  AIM=G.getGenerativeModel(ai,{model:"gemini-3.5-flash-lite",generationConfig:{responseMimeType:"application/json"}})}
+ var r=await AIM.generateContent('قدّر السعرات الكلية للوجبة المصرية دي حسب الكميات المكتوبة. رجع JSON بس بالشكل {"cal":رقم} ولو مش أكل رجع {"cal":0}. الوجبة: '+JSON.stringify(text));
+ var c=Math.round(+JSON.parse(r.response.text()).cal);if(!(c>0&&c<=3000))throw new Error("bad");return c}
 function ring(){
- var t=tot();countTo($("tot"),t);
+ var t=eaten();countTo($("tot"),t);
  $("fg").style.strokeDashoffset=276.5*(1-Math.min(t/MAX,1));
  $("ringbox").classList.toggle("over",t>MAX);
  var m;
@@ -543,12 +554,19 @@ function adhBlock(){var w=document.createElement("div");
   r.innerHTML='<div class="adn"><b>'+NAMES[i]+'</b> <span>'+DATA[k][pick[k]][0]+'</span></div>';
   var bs=document.createElement("div");bs.className="adb";
   [["ate","أكلته"],["changed","غيرته"],["skipped","ما أكلتش"]].forEach(function(o){var b=document.createElement("button");b.className="s-"+o[0]+(st===o[0]?" on":"");b.textContent=o[1];
-   b.onclick=function(){DAY.status[k]=o[0];if(o[0]!=="changed")delete DAY.swap[k];DAY.times["s"+k]=Date.now();saveDay();var nw=adhBlock();w.replaceWith(nw)};bs.appendChild(b)});
+   b.onclick=function(){DAY.status[k]=o[0];if(o[0]!=="changed")delete DAY.swap[k];DAY.times["s"+k]=Date.now();saveDay();ring();var nw=adhBlock();w.replaceWith(nw)};bs.appendChild(b)});
   r.appendChild(bs);
   if(st==="changed"){var f=document.createElement("div");f.className="sw";
-   f.innerHTML='<input type="text" placeholder="كلتي إيه بدالها؟" maxlength="120"><button class="go">حفظ</button>';
+   f.innerHTML='<input type="text" placeholder="كلتي إيه بدالها وقد إيه؟" maxlength="120"><button class="go">حفظ</button>';
    f.children[0].value=sw.text||"";
-   f.children[1].onclick=function(){var oc=(DAY.swap[k]||{}).cal,o={text:f.children[0].value.slice(0,120)};if(oc>0)o.cal=oc;DAY.swap[k]=o;DAY.times["x"+k]=Date.now();saveDay();this.textContent="تم"};r.appendChild(f)}
+   f.children[1].onclick=async function(){var btn=this,text=f.children[0].value.trim().slice(0,120),old=DAY.swap[k]||{};
+     var o={text:text};if(old.text===text&&old.cal>0)o.cal=old.cal;DAY.swap[k]=o;DAY.times["x"+k]=Date.now();saveDay();ring();
+     if(!text||o.cal){btn.textContent="تم";return}
+     btn.disabled=true;btn.textContent="بحسب...";
+     try{var c=await aiCal(text);if(DAY.swap[k]&&DAY.swap[k].text===text){DAY.swap[k].cal=c;saveDay();ring();if(w.isConnected)w.replaceWith(adhBlock())}}
+     catch(err){console.error(err);btn.disabled=false;btn.textContent="اتحفظت، جربي الحساب تاني"}};
+    r.appendChild(f);
+    if(sw.cal){var n=document.createElement("p");n.className="hint";n.textContent="تقريبًا "+sw.cal+" سعر";r.appendChild(n)}}
   w.appendChild(r)});
  var vals=K.map(function(k){return DAY.status[k]||""}),m=document.createElement("div");m.className="note";m.style.marginTop="12px";
  if(vals.every(function(v){return v==="ate"}))m.textContent="التزمتي بكل وجباتك النهارده، تعبك شغال.";
